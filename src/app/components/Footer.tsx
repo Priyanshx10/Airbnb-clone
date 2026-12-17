@@ -1,47 +1,27 @@
-function Footer() {
+const columns = [
+  { title: 'SUPPORT', links: ['Help Center', 'AirCover', 'Anti-discrimination', 'Accessibility support', 'Cancellation options'] },
+  { title: 'HOSTING', links: ['Try hosting', 'AirCover for Hosts', 'Hosting resources', 'Community forum', 'Responsible hosting'] },
+  { title: 'STAYBNB', links: ['Newsroom', 'New features', 'Careers', 'Investors', 'Gift cards'] },
+  { title: 'DISCOVER', links: ['Popular destinations', 'Unique stays', 'Travel inspiration', 'Seasonal escapes', 'Local experiences'] },
+];
+
+export default function Footer() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-y-10 px-8 md:px-32 py-14 bg-gray-100 text-gray-600">
-      {/* ABOUT */}
-      <div className="space-y-4 text-xs sm:text-sm text-gray-800">
-        <h5 className="font-bold">ABOUT</h5>
-        <p>How Airbnb Works</p>
-        <p>New Rooms</p>
-        <p>Investors</p>
-        <p>Airbnb Plus</p>
-        <p>Airbnb Luxe</p>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-columns">
+          {columns.map((column) => (
+            <div className="footer-column" key={column.title}>
+              <h3>{column.title}</h3>
+              {column.links.map((link) => <a href="#top" key={link}>{link}</a>)}
+            </div>
+          ))}
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Staybnb, Inc. · Privacy · Terms · Sitemap</span>
+          <span>Designed for finding your somewhere.</span>
+        </div>
       </div>
-
-      {/* COMMUNITY */}
-      <div className="space-y-4 text-xs sm:text-sm text-gray-800">
-        <h5 className="font-bold">COMMUNITY</h5>
-        <p>Accessibility</p>
-        <p>Demo</p>
-        <p>Clone</p>
-        <p>Referral Accepted</p>
-        <p>Wolf</p>
-      </div>
-
-      {/* HOST */}
-      <div className="space-y-4 text-xs sm:text-sm text-gray-800">
-        <h5 className="font-bold">HOST</h5>
-        <p>Indian Wolf</p>
-        <p>Presents</p>
-        <p>Zero to Full Stack</p>
-        <p>Hundreds of Students</p>
-        <p>Join Now</p>
-      </div>
-
-      {/* SUPPORT */}
-      <div className="space-y-4 text-xs sm:text-sm text-gray-800">
-        <h5 className="font-bold">SUPPORT</h5>
-        <p>Help Center</p>
-        <p>Trust and Support</p>
-        <p>Say Hi on YouTube</p>
-        <p>Easter Eggs</p>
-        <p>For the Win</p>
-      </div>
-    </div>
+    </footer>
   );
 }
-
-export default Footer;
