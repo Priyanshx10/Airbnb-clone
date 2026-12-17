@@ -1,7 +1,19 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { Globe2, Menu, Search, UserRound, X } from 'lucide-react';
+type HeaderIconName = 'globe' | 'menu' | 'search' | 'user' | 'close';
+
+function HeaderIcon({ name, size = 18 }: { name: HeaderIconName; size?: number }) {
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
+  const paths: Record<HeaderIconName, JSX.Element> = {
+    globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></>,
+    menu: <><path d="M4 6h16M4 12h16M4 18h16" /></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></>,
+    user: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.3 3.2-5 7-5s6.2 1.7 7 5" /></>,
+    close: <><path d="m6 6 12 12M18 6 6 18" /></>,
+  };
+  return <svg {...common}>{paths[name]}</svg>;
+}
 
 export default function Header() {
   const [destination, setDestination] = useState('');
@@ -42,18 +54,18 @@ export default function Header() {
               {[1,2,3,4,5,6,7,8].map((count) => <option key={count} value={count}>{count} guest{count === 1 ? '' : 's'}</option>)}
             </select>
           </label>
-          <button className="search-submit" type="submit" aria-label="Search stays"><Search size={18} /></button>
+          <button className="search-submit" type="submit" aria-label="Search stays"><HeaderIcon name="search" size={18} /></button>
         </form>
         <div className="header-actions">
           <a className="host-link" href="#host">Become a host</a>
-          <button className="icon-button globe-button" type="button" aria-label="Language and currency"><Globe2 size={19} /></button>
+          <button className="icon-button globe-button" type="button" aria-label="Language and currency"><HeaderIcon name="globe" size={19} /></button>
           <button className="profile-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Open account menu">
-            {menuOpen ? <X size={18} /> : <Menu size={19} />}<span className="avatar"><UserRound size={17} /></span>
+            {menuOpen ? <HeaderIcon name="close" size={18} /> : <HeaderIcon name="menu" size={19} />}<span className="avatar"><HeaderIcon name="user" size={17} /></span>
           </button>
           {menuOpen && <div className="account-menu"><a href="#help">Help center</a><a href="#host">Become a host</a><a href="#signin">Sign in</a><a href="#signup">Create account</a></div>}
         </div>
       </div>
-      {message && <div className="search-feedback" role="status">{message}<button type="button" onClick={() => setMessage('')} aria-label="Dismiss search summary"><X size={14} /></button></div>}
+      {message && <div className="search-feedback" role="status">{message}<button type="button" onClick={() => setMessage('')} aria-label="Dismiss search summary"><HeaderIcon name="close" size={14} /></button></div>}
       <style jsx>{`
         .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid #eee}
         .header-main{width:min(1440px,100%);min-height:88px;margin:auto;padding:14px 48px;display:grid;grid-template-columns:1fr minmax(360px,600px) 1fr;align-items:center;gap:24px}
