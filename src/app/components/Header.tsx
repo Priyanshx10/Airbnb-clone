@@ -1,111 +1,85 @@
 'use client';
 
-import Image from 'next/image';
-import {
-  SearchIcon,
-  GlobeAltIcon,
-  MenuAlt1Icon,
-  UserCircleIcon,
-  UserIcon
-} from '@heroicons/react/solid';
-import { useState } from 'react';
-import 'react-date-range/dist/styles.css';
-import 'react-date-range/dist/theme/default.css';
-import { DateRangePicker } from 'react-date-range';
+import { FormEvent, useState } from 'react';
+import { Globe2, Menu, Search, UserRound, X } from 'lucide-react';
 
+export default function Header() {
+  const [destination, setDestination] = useState('');
+  const [checkIn, setCheckIn] = useState('');
+  const [checkOut, setCheckOut] = useState('');
+  const [guests, setGuests] = useState(1);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [message, setMessage] = useState('');
 
-function Header() {
-  const [searchInput, setSearchInput] = useState('');
-  const [startDate] = useState(new Date());
-  const [endDate] = useState(new Date());
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [noOfGuest, setNoOfGuest] = useState(1); // Correctly initialized state for number of guests
-
-  const selectionRange = {
-    startDate,
-    endDate,
-    key: 'Selection',
-  };
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const place = destination.trim() || 'Anywhere';
+    setMessage(`Showing stays for ${place} · ${checkIn || 'Flexible dates'} to ${checkOut || 'Flexible dates'} · ${guests} guest${guests === 1 ? '' : 's'}`);
+  }
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md p-4 flex flex-col md:flex-row items-center md:justify-between">
-      {/* Logo */}
-      <div className="flex items-center h-10 cursor-pointer my-auto mb-2 md:mb-0">
-        <Image
-          src="https://links.papareact.com/qd3"
-          alt="Airbnb logo"
-          height={40}
-          width={100}
-        />
-      </div>
-
-      {/* Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center md:border-2 rounded-full py-2 md:shadow-sm w-full max-w-md">
-        <input
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-          className="flex-grow w-full sm:w-auto pl-5 bg-transparent outline-none text-sm text-gray-600 placeholder-gray-400"
-          type="text"
-          placeholder="Where are you going?"
-        />
-        <SearchIcon className="h-8 w-8 bg-pink-400 text-white rounded-full p-2 cursor-pointer hidden sm:inline-flex mx-2" />
-      </div>
-
-      {/* Menu Button for Mobile */}
-      <button
-        className="lg:hidden flex items-center space-x-2 border-2 p-2 rounded-full"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-      >
-        <MenuAlt1Icon className="h-6" />
-      </button>
-
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="lg:hidden absolute top-16 right-4 bg-white shadow-md p-4 w-64 rounded-lg">
-          <div className="flex flex-col space-y-4 text-gray-500">
-            <p className="cursor-pointer">Become a host</p>
-            <GlobeAltIcon className="h-6 cursor-pointer" />
-            <div className="flex items-center space-x-2 border-2 p-2 rounded-full">
-              <UserCircleIcon className="h-6" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Desktop Menu */}
-      <div className="hidden lg:flex items-center space-x-4 text-gray-500 mt-2 md:mt-0">
-        <p className="cursor-pointer">Become a host</p>
-        <GlobeAltIcon className="h-6 cursor-pointer" />
-        <div className="flex items-center space-x-2 border-2 p-2 rounded-full">
-          <UserCircleIcon className="h-6" />
+    <header className="site-header">
+      <div className="header-main">
+        <a className="brand" href="/" aria-label="Staybnb home">
+          <span className="brand-mark">s</span><span>staybnb</span>
+        </a>
+        <form className="search-panel" onSubmit={handleSearch}>
+          <label className="search-field destination-field">
+            <span>Where</span>
+            <input value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Search destinations" aria-label="Destination" />
+          </label>
+          <label className="search-field date-field">
+            <span>Check in</span>
+            <input type="date" value={checkIn} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setCheckIn(e.target.value)} aria-label="Check-in date" />
+          </label>
+          <label className="search-field date-field">
+            <span>Check out</span>
+            <input type="date" value={checkOut} min={checkIn || new Date().toISOString().slice(0, 10)} onChange={(e) => setCheckOut(e.target.value)} aria-label="Check-out date" />
+          </label>
+          <label className="search-field guest-field">
+            <span>Who</span>
+            <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} aria-label="Guests">
+              {[1,2,3,4,5,6,7,8].map((count) => <option key={count} value={count}>{count} guest{count === 1 ? '' : 's'}</option>)}
+            </select>
+          </label>
+          <button className="search-submit" type="submit" aria-label="Search stays"><Search size={18} /></button>
+        </form>
+        <div className="header-actions">
+          <a className="host-link" href="#host">Become a host</a>
+          <button className="icon-button globe-button" type="button" aria-label="Language and currency"><Globe2 size={19} /></button>
+          <button className="profile-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Open account menu">
+            {menuOpen ? <X size={18} /> : <Menu size={19} />}<span className="avatar"><UserRound size={17} /></span>
+          </button>
+          {menuOpen && <div className="account-menu"><a href="#help">Help center</a><a href="#host">Become a host</a><a href="#signin">Sign in</a><a href="#signup">Create account</a></div>}
         </div>
       </div>
-
-      {/* Conditional Date Picker and Guest Selection */}
-      {searchInput && (
-        <div className="w-full mt-4 md:mt-2 md:col-span-3 flex flex-col items-center text-black px-4">
-          <DateRangePicker
-            ranges={[selectionRange]}
-            minDate={new Date()}
-            rangeColors={['#FD5B61']}
-            className="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl"
-          />
-
-          <div className="flex items-center mt-4 border-b mb-4 w-full max-w-xs md:max-w-sm lg:max-w-md">
-            <h2 className="text-lg flex-grow font-semibold">Number of Guests</h2>
-            <UserIcon className="h-5 text-gray-600" />
-            <input
-              value={noOfGuest}
-              onChange={(e) => setNoOfGuest(parseInt(e.target.value))}
-              type="number"
-              min={1}
-              className="w-12 pl-2 text-lg outline-none text-red-400"
-            />
-          </div>
-        </div>
-      )}
+      {message && <div className="search-feedback" role="status">{message}<button type="button" onClick={() => setMessage('')} aria-label="Dismiss search summary"><X size={14} /></button></div>}
+      <style jsx>{`
+        .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid #eee}
+        .header-main{width:min(1440px,100%);min-height:88px;margin:auto;padding:14px 48px;display:grid;grid-template-columns:1fr minmax(360px,600px) 1fr;align-items:center;gap:24px}
+        .brand{display:flex;align-items:center;gap:9px;color:#ff385c;text-decoration:none;font-size:1.35rem;font-weight:800;letter-spacing:-.06em}
+        .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px 12px 12px 4px;background:#ff385c;color:white;font-size:1.5rem;font-family:Georgia,serif;font-style:italic}
+        .search-panel{display:flex;align-items:center;min-width:0;border:1px solid #ddd;border-radius:999px;padding:7px 8px 7px 18px;box-shadow:0 2px 8px #0000000b;transition:box-shadow .2s,border-color .2s}
+        .search-panel:focus-within,.search-panel:hover{box-shadow:0 4px 16px #00000014;border-color:#ccc}
+        .search-field{display:flex;flex-direction:column;min-width:0;padding:0 12px;border-right:1px solid #e5e5e5}
+        .search-field span{font-size:10px;font-weight:750;margin-bottom:3px}
+        .search-field input,.search-field select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#666;font-size:11px}
+        .destination-field{flex:1.4;padding-left:0}.date-field{flex:1}.guest-field{flex:1;border:0}
+        .search-submit{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#ff385c;color:white;transition:transform .2s,background .2s}
+        .search-submit:hover{background:#e31c5f;transform:scale(1.04)}
+        .header-actions{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:14px}
+        .host-link{color:#333;text-decoration:none;font-size:12px;font-weight:650;white-space:nowrap}.host-link:hover{background:#f7f7f7;border-radius:24px}
+        .icon-button,.profile-button{display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#333}
+        .icon-button{width:36px;height:36px;border-radius:50%}.icon-button:hover{background:#f7f7f7}
+        .profile-button{gap:10px;padding:5px 7px 5px 12px;border:1px solid #ddd;border-radius:30px}
+        .profile-button:hover{box-shadow:0 2px 6px #0002}.avatar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f3f3f3;color:#777}
+        .account-menu{position:absolute;right:0;top:52px;width:190px;padding:8px;background:white;border:1px solid #eee;border-radius:16px;box-shadow:0 12px 32px #0002}
+        .account-menu a{display:block;padding:11px 12px;border-radius:9px;color:#333;text-decoration:none;font-size:13px}.account-menu a:hover{background:#f7f7f7}
+        .search-feedback{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 16px;background:#fff5f6;color:#9f2140;font-size:12px}
+        .search-feedback button{display:grid;place-items:center;border:0;background:transparent;color:inherit}
+        @media(max-width:900px){.header-main{grid-template-columns:auto 1fr;gap:12px;padding:12px 24px}.search-panel{grid-column:1/-1;grid-row:2;max-width:100%}.header-actions{grid-column:2;grid-row:1}.host-link,.globe-button{display:none}}
+        @media(max-width:520px){.header-main{padding:10px 16px;min-height:0;gap:10px}.brand{font-size:1.2rem}.brand-mark{width:30px;height:30px}.search-panel{padding:6px 6px 6px 12px}.search-field{padding:0 7px}.search-field span{font-size:9px}.search-field input,.search-field select{font-size:10px}.date-field{display:none}.destination-field{flex:1}.guest-field{flex:0 0 90px}.search-submit{width:34px;height:34px}.header-actions{gap:7px}}
+      `}</style>
     </header>
   );
 }
-
-export default Header;
