@@ -30,7 +30,7 @@ export default function Page() {
       <Header />
       <Banner />
       <main className="page-shell">
-        <section className="section-block">
+        <section id="explore" className="section-block">
           <div className="section-heading">
             <div>
               <p className="eyebrow">A little change of scenery</p>
@@ -44,7 +44,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="section-block live-section">
+        <section id="stays" className="section-block live-section">
           <div className="section-heading">
             <div>
               <p className="eyebrow">Stay somewhere memorable</p>
@@ -58,7 +58,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="inspiration-section">
+        <section id="inspiration" className="inspiration-section">
           <LargeCard
             img="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800&q=90"
             title="Find your somewhere."
