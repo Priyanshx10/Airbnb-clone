@@ -1,5 +1,11 @@
-module.exports = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
-    domains: ['links.papareact.com', 'jsonkeeper.com'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'links.papareact.com' },
+    ],
   },
 };
+
+module.exports = nextConfig;

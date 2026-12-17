@@ -1,19 +1,22 @@
 import './globals.css';
 import { Inter } from 'next/font/google';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'The Blessed Home',
-  description: 'This is an Blessed Home built with Next.js and Tailwind CSS.',
+  title: 'Staybnb | Find your place to stay',
+  description: 'Discover inspiring places to stay, nearby escapes, and memorable homes for your next trip.',
+  applicationName: 'Staybnb',
+  themeColor: '#ffffff',
+  openGraph: {
+    title: 'Staybnb | Find your place to stay',
+    description: 'Find a place to stay close to home or somewhere completely new.',
+    type: 'website',
+  },
 };
 
-interface RootLayoutProps {
-  children: React.ReactNode;
-}
-
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={inter.className}>{children}</body>
