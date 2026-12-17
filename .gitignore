@@ -1,11 +1,8 @@
 node_modules
-<<<<<<< HEAD
-.next
-=======
-.DS_Store
 .next
 .env
-
->>>>>>> master
-
+.env.*
+!.env.example
 .vercel
+.DS_Store
+*.tsbuildinfo
