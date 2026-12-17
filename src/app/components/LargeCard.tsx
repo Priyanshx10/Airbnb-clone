@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 
 interface LargeCardProps { img: string; title: string; description: string; buttonText: string; }
