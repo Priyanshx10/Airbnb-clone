@@ -28,11 +28,7 @@
     "@types/node": "20.17.6",
     "@types/react": "18.3.12",
     "@types/react-date-range": "^1.4.9",
-    "eslint-config-timespace": "0.0.5",
     "typescript": "5.6.3"
-  },
-  "eslintConfig": {
-    "extends": "timespace"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
